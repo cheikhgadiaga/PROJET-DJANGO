@@ -1,0 +1,17 @@
+ {% extends 'blog/base.html' %}
+
+{% block content %}
+    <a href="{% url 'article_create' %}" class="btn">+ Nouvel article</a>
+
+    {% for article in articles %}
+        <div class="article">
+            <h2>{{ article.title }}</h2>
+            <small>{{ article.created_at }}</small>
+            <p>{{ article.content|truncatewords:20 }}</p>
+
+            <a href="{% url 'article_detail' article.id %}" class="btn">Lire</a>
+            <a href="{% url 'article_update' article.id %}" class="btn">Modifier</a>
+            <a href="{% url 'article_delete' article.id %}" class="btn btn-danger">Supprimer</a>
+        </div>
+    {% endfor %}
+{% endblock %}
